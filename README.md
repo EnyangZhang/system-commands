@@ -18,3 +18,19 @@ DISM /Online /Cleanup-Image /StartComponentCleanup
 ```
 
 Removes reclaimable superseded Windows update components while keeping normal system servicing support.
+
+### Start Codex automatically on Windows login
+
+```powershell
+$startup = [Environment]::GetFolderPath('Startup')
+$shortcutPath = Join-Path $startup 'Codex.lnk'
+$ws = New-Object -ComObject WScript.Shell
+$shortcut = $ws.CreateShortcut($shortcutPath)
+$shortcut.TargetPath = 'explorer.exe'
+$shortcut.Arguments = 'shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App'
+$shortcut.WorkingDirectory = $env:USERPROFILE
+$shortcut.Description = 'Launch Codex at Windows startup'
+$shortcut.Save()
+```
+
+Creates a Startup folder shortcut so Codex launches automatically after signing in to Windows.
