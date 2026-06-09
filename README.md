@@ -34,3 +34,12 @@ $shortcut.Save()
 ```
 
 Creates a Startup folder shortcut so Codex launches automatically after signing in to Windows.
+
+### Cleanly uninstall Windows apps or games
+
+```powershell
+Get-Service | Where-Object { $_.Name -match "APP_KEYWORD|VENDOR_KEYWORD|anticheat" -or $_.DisplayName -match "APP_KEYWORD|VENDOR_KEYWORD|anticheat" }
+Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)", "C:\ProgramData", "$env:LOCALAPPDATA", "$env:APPDATA", "$env:USERPROFILE\AppData\LocalLow" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "APP_KEYWORD|VENDOR_KEYWORD" }
+```
+
+Use the official uninstaller first, reboot, then check related services and common leftover folders before removing app-specific remnants.
